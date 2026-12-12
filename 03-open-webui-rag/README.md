@@ -171,13 +171,3 @@ docker compose up -d --pull never
 
 Тома сохраняются. Не используйте down -v, если нужны модели и знания. Резервное копирование томов делайте при остановленных сервисах. Для полного сетевого офлайна дополнительно проверяйте отсутствие внешней маршрутизации и используйте только доверенные локальные файлы.
 
-## Ссылки
-
-- https://docs.openwebui.com/
-- https://docs.openwebui.com/reference/env-configuration/
-- https://docs.ollama.com/modelfile
-- https://docs.ollama.com/api
-- https://ai.google.dev/gemma/docs/embeddinggemma
-- https://github.com/google/go-containerregistry/tree/main/cmd/crane
-
-Предоставленный скрипт — конфигурация на основе проведённой практики; его интеграционный запуск на чистой ВМ с конкретными архивами ещё требуется проверить.
