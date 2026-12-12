@@ -1,0 +1,3 @@
+FROM /models/embeddinggemma-300m-q8_0.gguf
+PARAMETER num_ctx 2048
+PARAMETER num_thread 4
