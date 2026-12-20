@@ -74,3 +74,56 @@ Qwen3	        4B	        Q4_K_M	        —
 EmbeddingGemma	300M	    Q8_0	        768
 BGE-M3	        567M	    Q8_0	        1024
 Qwen3-Embedding	4B	        Q4_K_M	        2560
+
+
+===========================================================================================================
+
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> ollama list
+NAME                         ID              SIZE      MODIFIED
+qwen3-embedding-local:4b     c23ee19c3214    2.5 GB    4 seconds ago
+bge-m3-local:567m            94db2a7a75d2    634 MB    21 seconds ago
+embeddinggemma-local:300m    a6b5abd122bd    328 MB    29 seconds ago
+qwen3-local:4b               513a83baaf83    2.5 GB    10 hours ago
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> ollama show embeddinggemma-local:300m
+  Model
+    architecture        gemma-embedding
+    parameters          302.86M
+    context length      2048
+    embedding length    768
+    quantization        Q8_0
+
+  Capabilities
+    embedding
+
+  Parameters
+    num_ctx    2048
+
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> ollama show bge-m3-local:567m
+  Model
+    architecture        bert
+    parameters          566.70M
+    context length      8192
+    embedding length    1024
+    quantization        Q8_0
+
+  Capabilities
+    embedding
+
+  Parameters
+    num_ctx    2048
+
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> ollama show qwen3-embedding-local:4b
+  Model
+    architecture        qwen3
+    parameters          4.0B
+    context length      40960
+    embedding length    2560
+    quantization        Q4_K_M
+    template source     gguf_chat_template
+
+  Capabilities
+    tools
+    embedding
+
+  Parameters
+    num_ctx    2048

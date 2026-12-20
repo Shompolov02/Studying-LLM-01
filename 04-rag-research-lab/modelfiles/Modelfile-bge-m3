@@ -1,0 +1,3 @@
+FROM ../models/gguf/bge-m3-Q8_0.gguf
+
+PARAMETER num_ctx 2048

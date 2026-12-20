@@ -1,0 +1,3 @@
+FROM ../models/gguf/embeddinggemma-300m-q8_0.gguf
+
+PARAMETER num_ctx 2048

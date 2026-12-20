@@ -1,0 +1,3 @@
+FROM ../models/gguf/Qwen3-Embedding-4B-Q4_K_M.gguf
+
+PARAMETER num_ctx 2048
