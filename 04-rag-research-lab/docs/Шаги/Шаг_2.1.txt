@@ -1,3 +1,14 @@
-Устанавливаем модели эмбеддинга в дирректорию:
-/modelfiles/gguf
-bge-m3-Q8_0.gguf
+Устанавливаем модели эмбеддинга в дирректорию: /modelfiles/gguf
+04-rag-research-lab/
+├── models/
+│   ├── blobs/
+│   ├── manifests/
+│   └── gguf/
+│       ├── Qwen3-4B-Q4_K_M.gguf
+│       ├── embeddinggemma-300M-Q8_0.gguf
+│       ├── bge-m3-Q8_0.gguf
+│       └── Qwen3-Embedding-4B-Q4_K_M.gguf
+└── modelfiles/
+    └── Modelfile-qwen3-4b
+
+
