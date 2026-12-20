@@ -6,3 +6,14 @@ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 2. Проверяем версию Windows
 Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber
 
+
+
+PS C:\WINDOWS\system32> nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 3050 Laptop GPU, 527.54, 4096 MiB
+PS C:\WINDOWS\system32> Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber
+
+Caption                   Version    BuildNumber
+-------                   -------    -----------
+Майкрософт Windows 11 Pro 10.0.26300 26300
+
