@@ -1,0 +1,79 @@
+1. Загрузка первой генеративной модели
+
+Qwen3-4B-Q4_K_M.gguf
+https://huggingface.co/Qwen/Qwen3-4B-GGUF/blob/main/Qwen3-4B-Q4_K_M.gguf?utm_source=chatgpt.com
+
+
+
+2. Размещение файла
+
+Set-Location "$env:USERPROFILE\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab"
+
+New-Item -ItemType Directory -Force -Path "models\gguf"
+
+Перенеси скачанный файл в models\gguf.
+
+04-rag-research-lab/
+└── models/
+    ├── gguf/
+    │   └── Qwen3-4B-Q4_K_M.gguf
+    ├── blobs/
+    └── manifests/
+
+
+
+3. Проверка целостности GGUF
+
+Get-FileHash ".\models\gguf\Qwen3-4B-Q4_K_M.gguf" -Algorithm SHA256
+
+Ожидаемая контрольная сумма SHA256:
+7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5
+
+
+
+4. Создание Modelfile
+
+Создадим отдельную директорию для конфигураций моделей.
+New-Item -ItemType Directory -Force -Path "modelfiles"
+
+Выполни:
+@'
+FROM ../models/gguf/Qwen3-4B-Q4_K_M.gguf
+
+PARAMETER num_ctx 4096
+PARAMETER num_predict 256
+PARAMETER temperature 0.1
+'@ | Set-Content -Path ".\modelfiles\Modelfile-qwen3-4b" -Encoding ASCII
+
+
+Проверим содержимое:
+Get-Content ".\modelfiles\Modelfile-qwen3-4b"
+
+Параметр	        Назначение
+FROM	            Путь к исходному GGUF-файлу
+num_ctx	            Размер контекстного окна
+num_predict	        Максимальное количество генерируемых токенов
+temperature	        Степень случайности генерации
+
+
+
+5. Импорт модели в Ollama
+
+ollama create qwen3-local:4b -f ".\modelfiles\Modelfile-qwen3-4b"
+
+Проверим результат:
+ollama list
+ollama show qwen3-local:4b
+
+
+
+6. Запуск и проверка GPU
+ollama run qwen3-local:4b
+
+Задай вопрос:
+Объясни, что такое RAG, в трёх предложениях.
+
+Во втором окне PowerShell выполни:
+ollama ps
+nvidia-smi
+
