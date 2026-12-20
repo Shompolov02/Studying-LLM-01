@@ -1,0 +1,5 @@
+FROM ../models/gguf/Qwen3-4B-Q4_K_M.gguf
+
+PARAMETER num_ctx 4096
+PARAMETER num_predict 256
+PARAMETER temperature 0.1

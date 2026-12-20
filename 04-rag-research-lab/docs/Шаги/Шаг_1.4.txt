@@ -71,9 +71,67 @@ ollama show qwen3-local:4b
 ollama run qwen3-local:4b
 
 Задай вопрос:
-Объясни, что такое RAG, в трёх предложениях.
+Объясни, что такое RAG, в трёх предложениях
 
 Во втором окне PowerShell выполни:
 ollama ps
 nvidia-smi
 
+===============================================================================
+
+PS C:\WINDOWS\system32> ollama ps
+NAME              ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL
+qwen3-local:4b    513a83baaf83    3.5 GB    34%/66% CPU/GPU    4096       llamacpp    4 minutes from now
+PS C:\WINDOWS\system32> nvidia-smi
+Sun Dec 20 15:17:43 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 621.47                 KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...  WDDM  |   00000000:01:00.0 Off |                  N/A |
+| N/A   43C    P8              4W /   70W |    2307MiB /   4096MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            3476      C   ...a\lib\ollama\llama-server.exe      N/A      |
++-----------------------------------------------------------------------------------------+
+PS C:\WINDOWS\system32>
+
+>>> Объясни, что такое RAG, в трёх предложениях
+Thinking...
+Хорошо, пользователь попросил объяснить, что такое RAG, в трёх предложениях. Начну с того, что RAG — это
+технология, которая использует данные из документов. Нужно упомянуть, что она сочетает в себе методы машинного
+обучения и обработки естественного языка. Затем стоит объяснить, как она работает: анализирует документы и
+использует их для ответов на вопросы. Важно, чтобы объяснение было понятным и кратким, без лишних деталей.
+Проверю, чтобы все три предложения охватывали основные аспекты RAG: использование документов, интеграция ML и NLP,
+а также процесс ответа на вопросы. Убедиться, что термины не слишком сложные, но достаточно точные. Возможно,
+стоит уточнить, что RAG позволяет системе генерировать ответы на основе информации из документов, что делает её
+полезной для задач, где требуется точная информация. В итоге, структура ответа должна быть логичной и информат
+
+>>> Объясни, что такое RAG, в трёх предложениях
+Thinking...
+Okay, the user is asking for an explanation of RAG in three sentences. First, I need to recall what RAG stands
+for. RAG is Retrieval-Augmented Generation. So, the first sentence should define it as a system that combines
+retrieval and generation.
+
+Next, I should explain how it works. It uses a retrieval model to find relevant documents and then a generation
+model to create responses based on those documents. That's the second part.
+
+Finally, the third sentence should mention its applications, like in chatbots or Q&A systems, where it helps
+provide accurate and contextually relevant answers. Need to make sure each sentence is concise and covers the key
+points without being too technical. Check if the user might be a student or someone new to AI, so keep it simple
+and clear.
+...done thinking.
+
+RAG (Retrieval-Augmented Generation) — это метод, который комбинирует поиск информации и генерацию текста для
+создания точных ответов. Система использует модель, которая ищет релевантные документы в больших объемах данных, а
+затем генерирует ответ на основе этих данных. RAG применяется в задачах, где требуется учитывать контекст и
+предоставить точную
