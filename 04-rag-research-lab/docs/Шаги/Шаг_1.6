@@ -132,121 +132,87 @@ foreach ($model in $models) {
 - Потребление видеопамяти.
 
 =======================================================================================================================
-$models = @(
-    "embeddinggemma-local:300m",
-    "bge-m3-local:567m",
-    "qwen3-embedding-local:4b"
-)
+=== embeddinggemma-local:300m ===
 
-$query = "Какой максимальный размер электронного письма?"
 
-$documents = @(
-    "Максимальный объём сообщения электронной почты составляет 37 МБ.",
-    "Почтовый шлюз проверяет входящие сообщения на наличие вредоносных вложений.",
-    "Для приготовления супа необходимо очистить картофель и морковь."
-)
+Model               : embeddinggemma-local:300m
+Dimensions          : 768
+VectorCount         : 4
+TotalTime_sec       : 6,7438761
+LoadTime_sec        : 6,4971192
+TimeWithoutLoad_sec : 0,2467569
+InputTokens         : 90
 
-function Get-CosineSimilarity {
-    param(
-        [double[]]$A,
-        [double[]]$B
-    )
 
-    if ($A.Length -ne $B.Length) {
-        throw "Vector dimensions mismatch"
-    }
 
-    $dot = 0.0
-    $normA = 0.0
-    $normB = 0.0
 
-    for ($i = 0; $i -lt $A.Length; $i++) {
-        $dot += $A[$i] * $B[$i]
-        $normA += $A[$i] * $A[$i]
-        $normB += $B[$i] * $B[$i]
-    }
+--- Retrieval Ranking ---
 
-    if ($normA -eq 0 -or $normB -eq 0) {
-        throw "Zero vector"
-    }
+Document  Score Text
+--------  ----- ----
+       1 0,7676 Максимальный объём сообщения электронной почты составляет 37 МБ.
+       2  0,497 Почтовый шлюз проверяет входящие сообщения на наличие вредоносных вложений.
+       3 0,2939 Для приготовления супа необходимо очистить картофель и морковь.
 
-    return $dot / (
-        [Math]::Sqrt($normA) * [Math]::Sqrt($normB)
-    )
-}
 
-foreach ($model in $models) {
+NAME                         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+embeddinggemma-local:300m    a6b5abd122bd    386 MB    100% GPU     2048       llamacpp    4 minutes from now
+memory.used [MiB], memory.free [MiB], temperature.gpu
+457 MiB, 3506 MiB, 43.62
 
-    Write-Host "`n=== $model ===" -ForegroundColor Cyan
+=== bge-m3-local:567m ===
 
-    $formattedQuery = $query
-    $formattedDocs = $documents
 
-    if ($model -eq "embeddinggemma-local:300m") {
-        $formattedQuery = "task: search result | query: $query"
+Model               : bge-m3-local:567m
+Dimensions          : 1024
+VectorCount         : 4
+TotalTime_sec       : 100,4964112
+LoadTime_sec        : 47,0967305
+TimeWithoutLoad_sec : 53,3996807
+InputTokens         : 65
 
-        $formattedDocs = @(
-            $documents | ForEach-Object {
-                "title: none | text: $_"
-            }
-        )
-    }
 
-    if ($model -eq "qwen3-embedding-local:4b") {
-        $formattedQuery = "Instruct: Given a search query, retrieve relevant passages that answer the query`nQuery:$query"
-    }
 
-    $body = @{
-        model = $model
-        input = @($formattedQuery) + $formattedDocs
-        truncate = $false
-        keep_alive = "5m"
-    } | ConvertTo-Json -Depth 10
 
-    $result = Invoke-RestMethod `
-        -Uri "http://localhost:11434/api/embed" `
-        -Method Post `
-        -ContentType "application/json; charset=utf-8" `
-        -Body ([System.Text.Encoding]::UTF8.GetBytes($body)) `
-        -ErrorAction Stop
+--- Retrieval Ranking ---
 
-    $queryVector = $result.embeddings[0]
+Document  Score Text
+--------  ----- ----
+       1 0,7661 Максимальный объём сообщения электронной почты составляет 37 МБ.
+       2 0,4439 Почтовый шлюз проверяет входящие сообщения на наличие вредоносных вложений.
+       3 0,2844 Для приготовления супа необходимо очистить картофель и морковь.
 
-    [PSCustomObject]@{
-        Model = $model
-        Dimensions = $queryVector.Count
-        VectorCount = $result.embeddings.Count
-        TotalTime_sec = $result.total_duration / 1e9
-        LoadTime_sec = $result.load_duration / 1e9
-        TimeWithoutLoad_sec = (
-            $result.total_duration - $result.load_duration
-        ) / 1e9
-        InputTokens = $result.prompt_eval_count
-    } | Format-List
 
-    $ranking = for ($i = 0; $i -lt $documents.Count; $i++) {
+NAME                 ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+bge-m3-local:567m    94db2a7a75d2    380 MB    100% GPU     2048       llamacpp    4 minutes from now
+memory.used [MiB], memory.free [MiB], temperature.gpu
+439 MiB, 3524 MiB, 42.47
 
-        $score = Get-CosineSimilarity `
-            -A $queryVector `
-            -B $result.embeddings[$i + 1]
+=== qwen3-embedding-local:4b ===
 
-        [PSCustomObject]@{
-            Document = $i + 1
-            Score = [Math]::Round($score, 4)
-            Text = $documents[$i]
-        }
-    }
 
-    Write-Host "`n--- Retrieval Ranking ---" -ForegroundColor Yellow
+Model               : qwen3-embedding-local:4b
+Dimensions          : 2560
+VectorCount         : 4
+TotalTime_sec       : 10,1416856
+LoadTime_sec        : 9,2168892
+TimeWithoutLoad_sec : 0,9247964
+InputTokens         : 101
 
-    $ranking |
-        Sort-Object Score -Descending |
-        Format-Table -Wrap -AutoSize
 
-    ollama ps
 
-    nvidia-smi --query-gpu=memory.used,memory.free,temperature.gpu --format=csv
 
-    ollama stop $model
-}
+--- Retrieval Ranking ---
+
+Document  Score Text
+--------  ----- ----
+       1 0,8165 Максимальный объём сообщения электронной почты составляет 37 МБ.
+       2 0,4266 Почтовый шлюз проверяет входящие сообщения на наличие вредоносных вложений.
+       3 0,1381 Для приготовления супа необходимо очистить картофель и морковь.
+
+
+NAME                        ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL
+qwen3-embedding-local:4b    c23ee19c3214    3.5 GB    36%/64% CPU/GPU    2048       llamacpp    4 minutes from now
+memory.used [MiB], memory.free [MiB], temperature.gpu
+2255 MiB, 1708 MiB, 44.59
 
