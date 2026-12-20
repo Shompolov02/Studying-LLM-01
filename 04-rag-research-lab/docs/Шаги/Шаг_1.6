@@ -131,5 +131,122 @@ foreach ($model in $models) {
 - Распределение моделей между CPU и GPU.
 - Потребление видеопамяти.
 
+=======================================================================================================================
+$models = @(
+    "embeddinggemma-local:300m",
+    "bge-m3-local:567m",
+    "qwen3-embedding-local:4b"
+)
 
+$query = "Какой максимальный размер электронного письма?"
+
+$documents = @(
+    "Максимальный объём сообщения электронной почты составляет 37 МБ.",
+    "Почтовый шлюз проверяет входящие сообщения на наличие вредоносных вложений.",
+    "Для приготовления супа необходимо очистить картофель и морковь."
+)
+
+function Get-CosineSimilarity {
+    param(
+        [double[]]$A,
+        [double[]]$B
+    )
+
+    if ($A.Length -ne $B.Length) {
+        throw "Vector dimensions mismatch"
+    }
+
+    $dot = 0.0
+    $normA = 0.0
+    $normB = 0.0
+
+    for ($i = 0; $i -lt $A.Length; $i++) {
+        $dot += $A[$i] * $B[$i]
+        $normA += $A[$i] * $A[$i]
+        $normB += $B[$i] * $B[$i]
+    }
+
+    if ($normA -eq 0 -or $normB -eq 0) {
+        throw "Zero vector"
+    }
+
+    return $dot / (
+        [Math]::Sqrt($normA) * [Math]::Sqrt($normB)
+    )
+}
+
+foreach ($model in $models) {
+
+    Write-Host "`n=== $model ===" -ForegroundColor Cyan
+
+    $formattedQuery = $query
+    $formattedDocs = $documents
+
+    if ($model -eq "embeddinggemma-local:300m") {
+        $formattedQuery = "task: search result | query: $query"
+
+        $formattedDocs = @(
+            $documents | ForEach-Object {
+                "title: none | text: $_"
+            }
+        )
+    }
+
+    if ($model -eq "qwen3-embedding-local:4b") {
+        $formattedQuery = "Instruct: Given a search query, retrieve relevant passages that answer the query`nQuery:$query"
+    }
+
+    $body = @{
+        model = $model
+        input = @($formattedQuery) + $formattedDocs
+        truncate = $false
+        keep_alive = "5m"
+    } | ConvertTo-Json -Depth 10
+
+    $result = Invoke-RestMethod `
+        -Uri "http://localhost:11434/api/embed" `
+        -Method Post `
+        -ContentType "application/json; charset=utf-8" `
+        -Body ([System.Text.Encoding]::UTF8.GetBytes($body)) `
+        -ErrorAction Stop
+
+    $queryVector = $result.embeddings[0]
+
+    [PSCustomObject]@{
+        Model = $model
+        Dimensions = $queryVector.Count
+        VectorCount = $result.embeddings.Count
+        TotalTime_sec = $result.total_duration / 1e9
+        LoadTime_sec = $result.load_duration / 1e9
+        TimeWithoutLoad_sec = (
+            $result.total_duration - $result.load_duration
+        ) / 1e9
+        InputTokens = $result.prompt_eval_count
+    } | Format-List
+
+    $ranking = for ($i = 0; $i -lt $documents.Count; $i++) {
+
+        $score = Get-CosineSimilarity `
+            -A $queryVector `
+            -B $result.embeddings[$i + 1]
+
+        [PSCustomObject]@{
+            Document = $i + 1
+            Score = [Math]::Round($score, 4)
+            Text = $documents[$i]
+        }
+    }
+
+    Write-Host "`n--- Retrieval Ranking ---" -ForegroundColor Yellow
+
+    $ranking |
+        Sort-Object Score -Descending |
+        Format-Table -Wrap -AutoSize
+
+    ollama ps
+
+    nvidia-smi --query-gpu=memory.used,memory.free,temperature.gpu --format=csv
+
+    ollama stop $model
+}
 
