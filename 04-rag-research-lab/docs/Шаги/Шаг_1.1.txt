@@ -1,3 +1,29 @@
+1. Процессор:
+Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+
+
+2. Видеокарта и версия драйвера NVIDIA:
+nvidia-smi
+
+
+3. Оперативная память:
+Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory
+
+
+4. Свободное место на дисках:
+Get-PSDrive -PSProvider FileSystem
+
+
+5. Проверка установленных инструментов:
+python --version
+py --version
+docker --version
+docker compose version
+ollama --version
+git --version
+wsl --status
+
+
 PS C:\WINDOWS\system32> Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
 
 Name                                 NumberOfCores NumberOfLogicalProcessors
