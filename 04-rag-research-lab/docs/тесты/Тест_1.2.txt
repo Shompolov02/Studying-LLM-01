@@ -1,0 +1,65 @@
+Эксперимент №2. Влияние контекстного окна
+Выясним, как размер контекста влияет на скорость генерации и распределение модели между CPU и GPU.
+
+Будем изменять только num_ctx, оставляя остальные параметры неизменными.
+Параметр            Значение
+Модель	            qwen3-local:4b
+Thinking	        false
+Temperature	        0.1
+Seed	            42
+num_predict	        256
+num_ctx	            4096 → 2048 → 1024
+
+Скрипт:
+foreach ($ctx in @(4096, 2048, 1024)) {
+
+    Write-Host "`n=== Context: $ctx ==="
+
+    ollama stop qwen3-local:4b
+
+    $body = @{
+        model = "qwen3-local:4b"
+        messages = @(
+            @{
+                role = "user"
+                content = "Объясни, что такое RAG, в трёх предложениях."
+            }
+        )
+        stream = $false
+        think = $false
+        keep_alive = "5m"
+        options = @{
+            num_ctx = $ctx
+            num_predict = 256
+            temperature = 0.1
+            seed = 42
+        }
+    } | ConvertTo-Json -Depth 10
+
+    $result = Invoke-RestMethod `
+        -Uri "http://localhost:11434/api/chat" `
+        -Method Post `
+        -ContentType "application/json; charset=utf-8" `
+        -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
+
+    [PSCustomObject]@{
+        Context = $ctx
+        TotalTime_sec = $result.total_duration / 1e9
+        LoadTime_sec = $result.load_duration / 1e9
+        PrefillTime_sec = $result.prompt_eval_duration / 1e9
+        DecodeTime_sec = $result.eval_duration / 1e9
+        InputTokens = $result.prompt_eval_count
+        OutputTokens = $result.eval_count
+        TokensPerSecond = $result.eval_count / ($result.eval_duration / 1e9)
+        DoneReason = $result.done_reason
+    } | Format-List
+
+    ollama ps
+
+    nvidia-smi --query-gpu=memory.used,memory.free,temperature.gpu --format=csv
+}
+
+
+Таблица результатов исследования
+
+
