@@ -60,3 +60,59 @@ Input Tokens	    Количество входных токенов
 Output Tokens	    Количество сгенерированных токенов
 Tokens Per Second	Скорость генерации
 Done Reason	        Причина завершения генерации
+
+
+
+
+========================================================================
+
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> $body = @{
+>>     model = "qwen3-local:4b"
+>>     messages = @(
+>>         @{
+>>             role = "user"
+>>             content = "Объясни, что такое RAG, в трёх предложениях."
+>>         }
+>>     )
+>>     stream = $false
+>>     think = $false
+>>     keep_alive = "5m"
+>>     options = @{
+>>         num_ctx = 4096
+>>         num_predict = 256
+>>         temperature = 0.1
+>>         seed = 42
+>>     }
+>> } | ConvertTo-Json -Depth 10
+>>
+>> $result = Invoke-RestMethod `
+>>     -Uri "http://localhost:11434/api/chat" `
+>>     -Method Post `
+>>     -ContentType "application/json; charset=utf-8" `
+>>     -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> $result.message.content
+RAG (Retrieval-Augmented Generation) — это метод генерации текста, который использует информацию, полученную из внешних источников. Он сочетает в себе способность модели извлекать информацию из больших корпусов и генерировать текст на основе этой информации. RAG позволяет моделям лучше понимать контекст и давать более точные ответы, основываясь на реальных данных.
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab>
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab>
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab>
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab>
+PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> [PSCustomObject]@{
+>>     TotalTime_sec = $result.total_duration / 1e9
+>>     LoadTime_sec = $result.load_duration / 1e9
+>>     PrefillTime_sec = $result.prompt_eval_duration / 1e9
+>>     DecodeTime_sec = $result.eval_duration / 1e9
+>>     InputTokens = $result.prompt_eval_count
+>>     OutputTokens = $result.eval_count
+>>     TokensPerSecond = $result.eval_count / ($result.eval_duration / 1e9)
+>>     DoneReason = $result.done_reason
+>> }
+
+
+TotalTime_sec   : 12,6833528
+LoadTime_sec    : 9,2048992
+PrefillTime_sec : 0,377443
+DecodeTime_sec  : 3,094628
+InputTokens     : 29
+OutputTokens    : 93
+TokensPerSecond : 30,0520773417677
+DoneReason      : stop
