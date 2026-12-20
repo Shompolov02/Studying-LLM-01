@@ -67,3 +67,118 @@ WithoutLoad_sec	Время обработки без загрузки модел
 WallTime_sec	Фактическое время HTTP-запроса со стороны клиента
 Vectors	        Количество полученных векторов
 Dimensions	    Размерность каждого вектора
+
+
+=====================================================================================================================
+=== Run 1 / 6 ===
+
+
+Run             : 1
+Mode            : Cold
+Total_sec       : 7,31
+Load_sec        : 6,9548
+WithoutLoad_sec : 0,3552
+WallTime_sec    : 7,3212
+Vectors         : 4
+Dimensions      : 1024
+InputTokens     : 65
+
+
+
+
+=== Run 2 / 6 ===
+
+
+Run             : 2
+Mode            : Warm
+Total_sec       : 0,0935
+Load_sec        : 0,0104
+WithoutLoad_sec : 0,0832
+WallTime_sec    : 0,0992
+Vectors         : 4
+Dimensions      : 1024
+InputTokens     : 65
+
+
+
+
+=== Run 3 / 6 ===
+
+
+Run             : 3
+Mode            : Warm
+Total_sec       : 0,1023
+Load_sec        : 0,0092
+WithoutLoad_sec : 0,0931
+WallTime_sec    : 0,109
+Vectors         : 4
+Dimensions      : 1024
+InputTokens     : 65
+
+
+
+
+=== Run 4 / 6 ===
+
+
+Run             : 4
+Mode            : Warm
+Total_sec       : 0,1169
+Load_sec        : 0,0161
+WithoutLoad_sec : 0,1007
+WallTime_sec    : 0,1508
+Vectors         : 4
+Dimensions      : 1024
+InputTokens     : 65
+
+
+
+
+=== Run 5 / 6 ===
+
+
+Run             : 5
+Mode            : Warm
+Total_sec       : 0,1211
+Load_sec        : 0,0166
+WithoutLoad_sec : 0,1045
+WallTime_sec    : 0,144
+Vectors         : 4
+Dimensions      : 1024
+InputTokens     : 65
+
+
+
+
+=== Run 6 / 6 ===
+
+
+Run             : 6
+Mode            : Warm
+Total_sec       : 0,1236
+Load_sec        : 0,0182
+WithoutLoad_sec : 0,1054
+WallTime_sec    : 0,1244
+Vectors         : 4
+Dimensions      : 1024
+InputTokens     : 65
+
+
+
+
+=== FINAL RESULTS ===
+
+Run Mode Total_sec Load_sec WithoutLoad_sec WallTime_sec Vectors Dimensions InputTokens
+--- ---- --------- -------- --------------- ------------ ------- ---------- -----------
+  1 Cold      7,31   6,9548          0,3552       7,3212       4       1024          65
+  2 Warm    0,0935   0,0104          0,0832       0,0992       4       1024          65
+  3 Warm    0,1023   0,0092          0,0931        0,109       4       1024          65
+  4 Warm    0,1169   0,0161          0,1007       0,1508       4       1024          65
+  5 Warm    0,1211   0,0166          0,1045        0,144       4       1024          65
+  6 Warm    0,1236   0,0182          0,1054       0,1244       4       1024          65
+
+
+NAME                 ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+bge-m3-local:567m    94db2a7a75d2    380 MB    100% GPU     2048       llamacpp    9 minutes from now
+memory.used [MiB], memory.free [MiB], temperature.gpu
+439 MiB, 3524 MiB, 41.44
