@@ -1,16 +1,66 @@
-Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+PS C:\WINDOWS\system32> Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
 
-nvidia-smi
+Name                                 NumberOfCores NumberOfLogicalProcessors
+----                                 ------------- -------------------------
+12th Gen Intel(R) Core(TM) i5-12450H             8                        12
 
-Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory
 
-Get-PSDrive -PSProvider FileSystem
+PS C:\WINDOWS\system32> nvidia-smi
+Sun Dec 20 12:37:38 2026
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 527.54       Driver Version: 527.54       CUDA Version: 12.0     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name            TCC/WDDM | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  NVIDIA GeForce ... WDDM  | 00000000:01:00.0 Off |                  N/A |
+| N/A   40C    P8     4W /  70W |      0MiB /  4096MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
 
-python --version
-py --version
-docker --version
-docker compose version
-ollama --version
-git --version
-wsl --status
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|    0   N/A  N/A     15136    C+G   ...les (x86)\Steam\steam.exe    N/A      |
++-----------------------------------------------------------------------------+
+PS C:\WINDOWS\system32> Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory
 
+TotalVisibleMemorySize FreePhysicalMemory
+---------------------- ------------------
+              16491000            5480124
+
+
+PS C:\WINDOWS\system32> Get-PSDrive -PSProvider FileSystem
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                 416,99         58,65 FileSystem    C:\                                               WINDOWS\system32
+D                 173,63        303,30 FileSystem    D:\
+
+
+PS C:\WINDOWS\system32> python --version
+Python 3.13.7
+PS C:\WINDOWS\system32> py --version
+Python 3.13.7
+PS C:\WINDOWS\system32> docker --version
+Docker version 28.1.1, build 4eba377
+PS C:\WINDOWS\system32> docker compose version
+Docker Compose version v2.35.1-desktop.1
+PS C:\WINDOWS\system32> ollama --version
+ollama : Имя "ollama" не распознано как имя командлета, функции, файла сценария или выполняемой программы. Проверьте пр
+авильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ ollama --version
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ollama:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\WINDOWS\system32> git --version
+git version 2.56.1.windows.2
+PS C:\WINDOWS\system32> wsl --status
+Дистрибутив по умолчанию: Ubuntu
+Версия по умолчанию: 2
+PS C:\WINDOWS\system32>
