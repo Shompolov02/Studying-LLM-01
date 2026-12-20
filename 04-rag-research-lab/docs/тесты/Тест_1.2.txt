@@ -65,6 +65,80 @@ foreach ($ctx in @(4096, 2048, 1024)) {
 }
 
 
-Таблица результатов исследования
+===================================================================================================
+
+
+--- Ответ модели ---
+RAG (Retrieval-Augmented Generation) — это метод генерации текста, который использует информацию, полученную из внешних источников. Он сочетает в себе способность модели извлекать информацию из больших корпусов и генерировать текст на основе этой информации. RAG позволяет моделям лучше понимать контекст и давать более точные ответы, основываясь на реальных данных.
+
+--- Метрики ---
+
+
+Context         : 4096
+TotalTime_sec   : 14,7406881
+LoadTime_sec    : 11,320974
+PrefillTime_sec : 0,356265
+DecodeTime_sec  : 3,058971
+InputTokens     : 29
+OutputTokens    : 93
+TokensPerSecond : 30,4023804083138
+DoneReason      : stop
+
+
+
+NAME              ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL
+qwen3-local:4b    513a83baaf83    3.5 GB    34%/66% CPU/GPU    4096       llamacpp    4 minutes from now
+memory.used [MiB], memory.free [MiB], temperature.gpu
+2307 MiB, 1656 MiB, 44.59
+
+=== Context: 2048 ===
+
+--- Ответ модели ---
+RAG (Retrieval-Augmented Generation) — это метод генерации текста, который использует информацию, полученную из внешних источников. Он сочетает в себе способность модели поиска информации и генерации текста на основе этой информации. RAG позволяет моделям получать более точные и актуальные ответы, основываясь на данных, которые были извлечены из интернета или других источников.
+
+--- Метрики ---
+
+
+Context         : 2048
+TotalTime_sec   : 14,8110957
+LoadTime_sec    : 11,7308294
+PrefillTime_sec : 0,326238
+DecodeTime_sec  : 2,745184
+InputTokens     : 29
+OutputTokens    : 96
+TokensPerSecond : 34,9703335004138
+DoneReason      : stop
+
+
+
+NAME              ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL
+qwen3-local:4b    513a83baaf83    3.2 GB    28%/72% CPU/GPU    2048       llamacpp    4 minutes from now
+memory.used [MiB], memory.free [MiB], temperature.gpu
+2293 MiB, 1670 MiB, 48.72
+
+=== Context: 1024 ===
+
+--- Ответ модели ---
+RAG (Retrieval-Augmented Generation) — это метод генерации текста, который использует информацию, полученную из внешних источников. Он сочетает в себе способность модели к генерации текста с помощью внутренних знаний и способность к поиску и интеграции информации из внешних источников. RAG позволяет моделям лучше понимать и ответить на вопросы, основываясь на актуальных и точных данных.
+
+--- Метрики ---
+
+
+Context         : 1024
+TotalTime_sec   : 14,5554142
+LoadTime_sec    : 11,5523764
+PrefillTime_sec : 0,258983
+DecodeTime_sec  : 2,737002
+InputTokens     : 29
+OutputTokens    : 105
+TokensPerSecond : 38,3631433225113
+DoneReason      : stop
+
+
+
+NAME              ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL
+qwen3-local:4b    513a83baaf83    3.1 GB    24%/76% CPU/GPU    1024       llamacpp    4 minutes from now
+memory.used [MiB], memory.free [MiB], temperature.gpu
+2317 MiB, 1646 MiB, 53.59
 
 
