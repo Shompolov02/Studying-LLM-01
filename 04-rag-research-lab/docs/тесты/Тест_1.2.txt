@@ -42,6 +42,11 @@ foreach ($ctx in @(4096, 2048, 1024)) {
         -ContentType "application/json; charset=utf-8" `
         -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
 
+    Write-Host "`n--- Ответ модели ---" -ForegroundColor Cyan
+    Write-Host $result.message.content
+
+    Write-Host "`n--- Метрики ---" -ForegroundColor Yellow
+
     [PSCustomObject]@{
         Context = $ctx
         TotalTime_sec = $result.total_duration / 1e9
