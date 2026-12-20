@@ -1,0 +1,62 @@
+Эксперимент №1. Генерация без Thinking
+
+в PowerShell выполни следующий запрос к API Ollama:
+
+$body = @{
+    model = "qwen3-local:4b"
+    messages = @(
+        @{
+            role = "user"
+            content = "Объясни, что такое RAG, в трёх предложениях."
+        }
+    )
+    stream = $false
+    think = $false
+    keep_alive = "5m"
+    options = @{
+        num_ctx = 4096
+        num_predict = 256
+        temperature = 0.1
+        seed = 42
+    }
+} | ConvertTo-Json -Depth 10
+
+$result = Invoke-RestMethod `
+    -Uri "http://localhost:11434/api/chat" `
+    -Method Post `
+    -ContentType "application/json; charset=utf-8" `
+    -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
+
+
+
+Параметр think = $false предназначен для отключения режима Thinking
+
+
+
+Получение ответа
+$result.message.content
+
+
+
+Получение метрик
+[PSCustomObject]@{
+    TotalTime_sec = $result.total_duration / 1e9
+    LoadTime_sec = $result.load_duration / 1e9
+    PrefillTime_sec = $result.prompt_eval_duration / 1e9
+    DecodeTime_sec = $result.eval_duration / 1e9
+    InputTokens = $result.prompt_eval_count
+    OutputTokens = $result.eval_count
+    TokensPerSecond = $result.eval_count / ($result.eval_duration / 1e9)
+    DoneReason = $result.done_reason
+}
+
+Что означают эти метрики
+Метрика	            Назначение
+Total Time	        Общее время обработки запроса
+Load Time	        Время загрузки модели
+Prefill Time	    Время обработки входных токенов
+Decode Time	        Время генерации выходных токенов
+Input Tokens	    Количество входных токенов
+Output Tokens	    Количество сгенерированных токенов
+Tokens Per Second	Скорость генерации
+Done Reason	        Причина завершения генерации
