@@ -128,3 +128,26 @@ python -c "from qdrant_client import QdrantClient; client = QdrantClient(url='ht
 200
 {"result":{"collections":[]},"status":"ok","time":0.000017762}
 
+
+==========================================================================================
+
+
+1. Исправляем подключение
+Выполни:
+$env:NO_PROXY = "localhost,127.0.0.1,::1"
+
+
+Повторяем первоначальную проверку:
+python -c "from qdrant_client import QdrantClient; client = QdrantClient(url='http://127.0.0.1:6333'); print(client.get_collections())"
+
+
+Ожидаемый результат:
+collections=[]
+
+
+2. Сохраняем настройку
+Если всё заработало и у тебя ранее не была настроена переменная NO_PROXY, сохраним её на уровне пользователя Windows:
+[Environment]::SetEnvironmentVariable("NO_PROXY", "localhost,127.0.0.1,::1", "User")
+
+
+Это позволит обращаться к локальным сервисам Qdrant и Ollama напрямую, не отключая прокси для остальных адресов.
