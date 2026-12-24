@@ -110,3 +110,15 @@ Traceback (most recent call last):
 qdrant_client.http.exceptions.UnexpectedResponse: Unexpected Response: 503 (Service Unavailable)
 Raw response content:
 b''
+
+
+Invoke-RestMethod http://127.0.0.1:6333/collections
+
+python -c "from qdrant_client import QdrantClient; client = QdrantClient(url='http://127.0.0.1:6333'); print(client.get_collections())"
+
+python -c "import httpx; r = httpx.get('http://127.0.0.1:6333/collections', trust_env=False); print(r.status_code); print(r.text)"
+
+$env:NO_PROXY = "localhost,127.0.0.1,::1"
+
+python -c "from qdrant_client import QdrantClient; client = QdrantClient(url='http://127.0.0.1:6333'); print(client.get_collections())"
+
