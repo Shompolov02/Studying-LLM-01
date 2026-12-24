@@ -75,3 +75,38 @@ python -c "from qdrant_client import QdrantClient; client = QdrantClient(url='ht
 
 Ожидаемый результат для новой пустой базы:
 collections=[]
+
+
+==============================================================================================
+(.venv) PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> python -c "from qdrant_client import QdrantClient; client = QdrantClient(url='http://localhost:6333'); print(client.get_collections())"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from qdrant_client import QdrantClient; client = QdrantClient(url='http://localhost:6333'); print(client.get_collections())
+                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab\.venv\Lib\site-packages\qdrant_client\qdrant_client.py", line 1580, in get_collections
+    return self._client.get_collections(**kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py", line 1913, in get_collections
+    self.http.collections_api.get_collections().result
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab\.venv\Lib\site-packages\qdrant_client\http\api\collections_api.py", line 527, in get_collections
+    return self._build_for_get_collections()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab\.venv\Lib\site-packages\qdrant_client\http\api\collections_api.py", line 232, in _build_for_get_collections
+    return self.api_client.request(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        type_=m.InlineResponse2006,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        headers=headers if headers else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab\.venv\Lib\site-packages\qdrant_client\http\api_client.py", line 113, in request
+    return self.send(request, type_)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab\.venv\Lib\site-packages\qdrant_client\http\api_client.py", line 134, in send
+    raise UnexpectedResponse.for_response(response)
+qdrant_client.http.exceptions.UnexpectedResponse: Unexpected Response: 503 (Service Unavailable)
+Raw response content:
+b''
