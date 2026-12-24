@@ -1,0 +1,77 @@
+Этап 1.9. Развёртывание Qdrant
+
+Архитектура:
+    - Python и Ollama работают непосредственно на Windows, а Qdrant — в Docker
+
+Windows 11 — хостовая система:
+        Python — самописный RAG
+
+Подготовка данных, поиск, генерация, метрики
+HTTP :11434                         HTTP :11434
+Ollama                              Docker Desktop
+Нативно на Windows                  WSL 2
+    - Эмбеддинги                        - Qdrant
+    - Генеративная LLM                  - Векторные индексы
+RTX 3050 + CPU                      Docker Volume
+
+
+
+1.9.1. Проверяем Docker
+docker version
+docker compose version
+docker ps
+
+Важно, чтобы docker version выводил информацию не только о клиенте (Client), но и о сервере (Server).
+
+
+1.9.2. Создаём конфигурацию Docker Compose
+В корневой папке 04-rag-research-lab создай файл compose.yaml со следующим содержимым:
+name: rag-research-lab
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+volumes:
+  qdrant_storage:
+
+Используем существующую фиксированную версию Qdrant 1.20.4, а не latest, для воспроизводимости экспериментов.
+
+Разберём параметры:
+Параметр            Назначение
+image               Версия образа Qdrant
+restart             Автоматический перезапуск контейнера
+6333                Порт REST API и веб-интерфейса
+127.0.0.1           Ограничение доступа локальным компьютером
+qdrant_storage      Постоянное хранилище базы данных
+
+
+1.9.3. Запускаем Qdrant
+Находясь в корневой папке проекта:
+docker compose pull
+docker compose up -d
+
+Проверяем состояние контейнера:
+docker compose ps
+docker compose logs --tail 30 qdrant
+
+1.9.4. Проверяем REST API
+Invoke-RestMethod http://localhost:6333
+
+В ответе должны увидеть информацию о запущенном Qdrant, включая версию 1.20.4.
+
+Затем в браузере: http://localhost:6333/dashboard
+Это встроенный веб-интерфейс Qdrant, через который мы сможем изучать коллекции,
+ векторы, метаданные и выполнять поисковые запросы
+
+1.9.5. Проверяем подключение из Python
+В активированном виртуальном окружении:
+python -c "from qdrant_client import QdrantClient; client = QdrantClient(url='http://localhost:6333'); print(client.get_collections())"
+
+Ожидаемый результат для новой пустой базы:
+collections=[]
