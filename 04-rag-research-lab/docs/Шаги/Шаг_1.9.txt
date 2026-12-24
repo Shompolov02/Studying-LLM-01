@@ -122,3 +122,9 @@ $env:NO_PROXY = "localhost,127.0.0.1,::1"
 
 python -c "from qdrant_client import QdrantClient; client = QdrantClient(url='http://127.0.0.1:6333'); print(client.get_collections())"
 
+=======================================================================================
+
+(.venv) PS C:\Users\Максим\Desktop\Rag-04\Studying-LLM-01\04-rag-research-lab> python -c "import httpx; r = httpx.get('http://127.0.0.1:6333/collections', trust_env=False); print(r.status_code); print(r.text)"
+200
+{"result":{"collections":[]},"status":"ok","time":0.000017762}
+
