@@ -1,0 +1,156 @@
+Планируемая архитектура RAG
+
+Подготовка и индексация данных:
+1. Загрузка документов - loader.py
+2. Очистка и нормализация - preprocessing.py
+3. Разбиение на чанки - chunking.py
+4. Векторизация - embeddings.py
+5. Индексация в Qdrant - indexing.py
+
+Обработка пользовательского запроса: 
+1. Запрос пользователя
+3. Семантический поиск | Полнотекстовый поиск | Точный поиск - retrieval.py
+4. Объединение и переранжирование - ranking.py
+5. Формирование промпта - prompt.py
+6. Генерация ответа - generation.py
+7. Оценка качества и производительности - evaluation.py · Ragas
+
+
+Структура проекта
+04-rag-research-lab/
+│
+├── .venv/
+├── models/
+├── modelfiles/
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── datasets/
+│
+├── rag_lab/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── loader.py
+│   ├── preprocessing.py
+│   ├── chunking.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   ├── indexing.py
+│   ├── retrieval.py
+│   ├── ranking.py
+│   ├── prompt.py
+│   ├── generation.py
+│   ├── evaluation.py
+│   └── pipeline.py
+│
+├── configs/
+│   └── baseline.yaml
+│
+├── experiments/
+├── tests/
+├── results/
+│
+├── compose.yaml
+├── requirements.txt
+├── .gitignore
+└── README.md
+
+Назначение Python-модулей
+Файл                Назначение
+config.py          	Загрузка настроек эксперимента
+loader.py       	Чтение исходных документов
+preprocessing.py	Очистка и нормализация текста
+chunking.py	        Различные способы нарезки текста
+embeddings.py	    Взаимодействие с моделями эмбеддингов
+vector_store.py	    Взаимодействие с API Qdrant
+indexing.py	        Подготовка и загрузка чанков в БД
+retrieval.py	    Реализация методов поиска
+ranking.py	        Объединение и переранжирование результатов поиска
+prompt.py	        Формирование промпта для LLM
+generation.py	    Взаимодействие с генеративной моделью
+evaluation.py	    Расчёт метрик качества, интеграция Ragas
+pipeline.py	        Объединение модулей в единую RAG-систему
+
+
+Создание директорий, находясь в 04-rag-research-lab:
+$dirs = @(
+    "data/raw",
+    "data/processed",
+    "data/datasets",
+    "rag_lab",
+    "configs",
+    "experiments",
+    "tests",
+    "results"
+)
+
+foreach ($dir in $dirs) {
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
+}
+
+
+Создание файла, обозначающего Python-пакет:
+if (-not (Test-Path ".\rag_lab\__init__.py")) {
+    New-Item -ItemType File -Path ".\rag_lab\__init__.py"
+}
+
+Настраиваем .gitignore:
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Models
+models/
+*.gguf
+
+# Data
+data/raw/
+data/processed/
+data/datasets/
+
+# Temporary experiment results
+results/runs/
+
+# Secrets
+.env
+
+Как будем проводить эксперименты
+Создадим файлы отдельные YAML-конфигурации, например, будущий файл configs/baseline.yaml может выглядеть так:
+ollama:
+  url: http://127.0.0.1:11434
+
+qdrant:
+  url: http://127.0.0.1:6333
+  collection: baseline_bge_m3
+
+embedding:
+  model: bge-m3-local:567m
+  dimensions: 1024
+
+chunking:
+  strategy: fixed
+  chunk_size: 512
+  chunk_overlap: 64
+  unit: tokens
+
+retrieval:
+  method: dense
+  top_k: 5
+
+generation:
+  model: qwen3-local:4b
+  num_ctx: 4096
+  num_predict: 256
+  temperature: 0.1
+  think: false
+  seed: 42
+
+  
+
+
+
+
+
