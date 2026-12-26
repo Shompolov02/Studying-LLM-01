@@ -176,3 +176,74 @@ empty_answers = [
 print("\n=== QUESTION QUALITY ===")
 print(f"Empty questions: {empty_questions}")
 print(f"Empty answers: {empty_answers}")
+
+# 7. Check duplicate ID content
+
+doc_id_groups = defaultdict(list)
+question_id_groups = defaultdict(list)
+
+for doc in documents:
+    doc_id_groups[doc["id"]].append(doc)
+
+for q in questions:
+    question_id_groups[q["id"]].append(q)
+
+
+duplicate_docs = [
+    group for group in doc_id_groups.values()
+    if len(group) > 1
+]
+
+duplicate_questions = [
+    group for group in question_id_groups.values()
+    if len(group) > 1
+]
+
+print("\n=== DUPLICATE ID CONTENT ===")
+
+print("Document groups with different texts:",
+      sum(
+          len({doc["text"] for doc in group}) > 1
+          for group in duplicate_docs
+      ))
+
+print("Document groups with different references:",
+      sum(
+          len({
+              frozenset(doc["qa_reference"])
+              for doc in group
+          }) > 1
+          for group in duplicate_docs
+      ))
+
+print("Question groups with different questions:",
+      sum(
+          len({q["question"] for q in group}) > 1
+          for group in duplicate_questions
+      ))
+
+print("Question groups with different answers:",
+      sum(
+          len({q["answer"] for q in group}) > 1
+          for group in duplicate_questions
+      ))
+
+print("Question groups with different related pages:",
+      sum(
+          len({
+              frozenset(q["related_pages"])
+              for q in group
+          }) > 1
+          for group in duplicate_questions
+      ))
+
+
+print("\n=== DUPLICATE QUESTION EXAMPLES ===")
+
+for group in duplicate_questions[:3]:
+
+    print(f"\nQuestion ID: {group[0]['id']}")
+
+    for q in group:
+        print(f"Question: {q['question']}")
+        print(f"Related pages: {q['related_pages']}")
