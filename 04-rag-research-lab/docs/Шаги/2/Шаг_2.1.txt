@@ -1,0 +1,70 @@
+Выбор и изучение датасетов для RAG
+
+Основыной выбор падает на датасет RAGU — NSU QA
+https://huggingface.co/datasets/RaguTeam/ragu_benchmarks?utm_source=chatgpt.com
+
+Документы - 449
+Эталонные вопросы - 207
+Объём файлов ~1,9 МБ
+Язык - Русский
+
+Тематика: образовательные программы, поступление, факультеты, структура университета, сотрудники и инфраструктура.
+
+
+Как именно устроен датасет
+У нас будут два независимых набора данных.
+1) Документы - documents_nsu_qa.jsonl
+- ID документа
+- Текст документа
+- Метаданные
+2) Тестовые вопросы - questions_nsu_qa.jsonl
+- ID вопроса
+- Текст вопроса
+- Эталонный ответ
+- ID релевантных документов
+
+
+Скачиваем датасет:
+В PowerShell, находясь в корневой папке проекта:
+New-Item -ItemType Directory -Force `
+    -Path ".\data\datasets\nsu_qa"
+
+Зафиксируем конкретную ревизию датасета для воспроизводимости экспериментов:
+$revision = "19c60a93e11a360d6847c0d527de68b50c68224d"
+
+$baseUrl = "https://huggingface.co/datasets/RaguTeam/ragu_benchmarks/resolve/$revision"
+
+Скачиваем документы:
+Invoke-WebRequest `
+    -Uri "$baseUrl/documents_nsu_qa.jsonl" `
+    -OutFile ".\data\datasets\nsu_qa\documents_nsu_qa.jsonl"
+
+Скачиваем вопросы:
+Invoke-WebRequest `
+    -Uri "$baseUrl/questions_nsu_qa.jsonl" `
+    -OutFile ".\data\datasets\nsu_qa\questions_nsu_qa.jsonl"
+
+Проверяем скачанные файлы
+Get-ChildItem ".\data\datasets\nsu_qa" |
+    Select-Object Name, @{
+        Name = "Size_MB"
+        Expression = {
+            [Math]::Round($_.Length / 1MB, 3)
+        }
+    }
+
+Дополнительно зафиксируем контрольные суммы файлов:
+Get-FileHash ".\data\datasets\nsu_qa\*.jsonl" `
+    -Algorithm SHA256
+
+Проверяем количество записей через Python
+python -c "import json; from pathlib import Path; files = Path('data/datasets/nsu_qa').glob('*.jsonl'); [print(p.name, ':', sum(1 for line in p.open(encoding='utf-8') if line.strip() and json.loads(line) is not None)) for p in files]"
+
+Посмотрим на содержимое первой записи
+Документ:
+python -c "import json; f = open('data/datasets/nsu_qa/documents_nsu_qa.jsonl', encoding='utf-8'); print(json.dumps(json.loads(next(f)), ensure_ascii=False, indent=2)[:2000])"
+
+Вопрос:
+python -c "import json; f = open('data/datasets/nsu_qa/questions_nsu_qa.jsonl', encoding='utf-8'); print(json.dumps(json.loads(next(f)), ensure_ascii=False, indent=2))"
+
+
