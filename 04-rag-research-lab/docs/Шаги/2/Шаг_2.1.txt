@@ -68,3 +68,7 @@ python -c "import json; f = open('data/datasets/nsu_qa/documents_nsu_qa.jsonl', 
 python -c "import json; f = open('data/datasets/nsu_qa/questions_nsu_qa.jsonl', encoding='utf-8'); print(json.dumps(json.loads(next(f)), ensure_ascii=False, indent=2))"
 
 
+
+
+
+
